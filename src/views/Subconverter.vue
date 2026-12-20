@@ -367,6 +367,10 @@ export default {
                 value: "https://raw.githubusercontent.com/utopia0051/my-sub-rules/main/config/openclash-jichang.ini"
               },
               {
+                label: "OpenClash 单个订阅",
+                value: "https://raw.githubusercontent.com/utopia0051/my-sub-rules/main/config/openclash-dange.ini"
+              },
+              {
                 label: "OpenClash二合一版",
                 value: "https://raw.githubusercontent.com/utopia0051/my-sub-rules/main/config/openclash.ini"
               },
