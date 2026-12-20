@@ -315,6 +315,7 @@ const configScriptBackend = process.env.VUE_APP_CONFIG_UPLOAD_BACKEND + '/api.ph
 const remoteConfigSample = process.env.VUE_APP_SUBCONVERTER_REMOTE_CONFIG
 const scriptConfigSample = process.env.VUE_APP_SCRIPT_CONFIG
 const filterConfigSample = process.env.VUE_APP_FILTER_CONFIG
+const defaultExcludeRemarks = "剩余流量|距离下次重置|套餐到期|节点不通请发工单|高倍率节点请发工单申请|节点频繁故障请发工单|TG频道|@nvenix|官网|nvenix\\.lol"
 const defaultBackend = process.env.VUE_APP_SUBCONVERTER_DEFAULT_BACKEND
 const shortUrlBackend = process.env.VUE_APP_MYURLS_DEFAULT_BACKEND + '/short'
 const configUploadBackend = process.env.VUE_APP_CONFIG_UPLOAD_BACKEND + '/sub.php'
@@ -811,7 +812,7 @@ export default {
           }
         ]
       },
-      form: { sourceSubUrl: "", clientType: "", customBackend: this.getUrlParam() == "" ? "https://subapi.aitools.pp.ua" : this.getUrlParam(), shortType: "https://v1.mk/short", remoteConfig: "https://raw.githubusercontent.com/utopia0051/my-sub-rules/main/config/sub-rules.ini", excludeRemarks: "", includeRemarks: "", filename: "", rename: "", devid: "", interval: "", emoji: true, nodeList: false, extraset: false, tls13: false, udp: false, xudp: false, tfo: false, sort: false, expand: true, scv: false, fdn: false, appendType: false, insert: false, new_name: true, tpl: { surge: { doh: false }, clash: { doh: false }, singbox: { ipv6: false } } },
+      form: { sourceSubUrl: "", clientType: "", customBackend: this.getUrlParam() == "" ? "https://subapi.aitools.pp.ua" : this.getUrlParam(), shortType: "https://v1.mk/short", remoteConfig: "https://raw.githubusercontent.com/utopia0051/my-sub-rules/main/config/sub-rules.ini", excludeRemarks: defaultExcludeRemarks, includeRemarks: "", filename: "", rename: "", devid: "", interval: "", emoji: true, nodeList: false, extraset: false, tls13: false, udp: false, xudp: false, tfo: false, sort: false, expand: true, scv: false, fdn: false, appendType: false, insert: false, new_name: true, tpl: { surge: { doh: false }, clash: { doh: false }, singbox: { ipv6: false } } },
       loading1: false,
       loading2: false,
       loading3: false,
@@ -1187,7 +1188,10 @@ export default {
           this.form.remoteConfig = param.get("config");
         }
         if (param.get("exclude")) {
-          this.form.excludeRemarks = param.get("exclude");
+          const excludeRemarks = param.get("exclude");
+          this.form.excludeRemarks = excludeRemarks.includes(defaultExcludeRemarks)
+            ? excludeRemarks
+            : defaultExcludeRemarks + "|" + excludeRemarks;
         }
         if (param.get("include")) {
           this.form.includeRemarks = param.get("include");
